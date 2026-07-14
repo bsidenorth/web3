@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaveiro Ribeiro, Chaveiro 24h em Curitiba</title>
+<meta name="description" content="Chaveiro Ribeiro: atendimento 24h em Curitiba e Região Metropolitana. Abertura de portas, fechaduras eletrônicas, chaves automotivas e cofres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          graphite: '#121214',
+          panel: '#1B1B1F',
+          panel2: '#221F1A',
+          gold: '#FFC107',
+          golddark: '#E0A800',
+          muted: '#A0AEC0',
+        },
+        fontFamily: {
+          display: ['Oswald', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background-color: #121214; }
+
+  @keyframes pulseGold {
+    0%   { box-shadow: 0 0 0 0 rgba(255,193,7,0.55); }
+    70%  { box-shadow: 0 0 0 18px rgba(255,193,7,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,193,7,0); }
+  }
+  .cta-pulse { animation: pulseGold 2.2s infinite; }
+
+  @keyframes blinkDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .25; }
+  }
+  .live-dot { animation: blinkDot 1.6s infinite; }
+
+  .grain {
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  .diag-trigger { background-color: transparent; }
+  .diag-trigger:hover { background-color: rgba(255,255,255,0.03); }
+  .diag-item.open .diag-trigger {
+    background-color: rgba(255,193,7,0.06);
+  }
+  .diag-item.open .diag-chevron {
+    transform: rotate(180deg);
+    color: #FFC107;
+  }
+  .diag-item.open .diag-icon {
+    color: #FFC107;
+  }
+
+  .diag-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+  .diag-item.open .diag-panel {
+    max-height: 260px;
+  }
+
+  #wa-fab {
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  #wa-fab.fab-hidden {
+    opacity: 0;
+    transform: translateY(8px) scale(.9);
+    pointer-events: none;
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #121214; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+  :focus-visible {
+    outline: 2px solid #FFC107;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-pulse, .live-dot { animation: none; }
+    .diag-panel, #wa-fab { transition: none; }
+  }
+</style>
+</head>
+<body class="bg-graphite text-white font-body antialiased">
+
+<a href="#chamar" class="sr-only focus:not-sr-only fixed top-2 left-2 z-[100] bg-gold text-graphite px-4 py-2 rounded">Ir para o botão de chamada</a>
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 bg-graphite/90 backdrop-blur border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="text-gold shrink-0">
+        <path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="font-display font-semibold tracking-wide text-lg">CHAVEIRO <span class="text-gold">RIBEIRO</span></span>
+    </div>
+    <a href="https://wa.me/5541995812617" target="_blank" rel="noopener"
+       class="hidden sm:flex items-center gap-2 bg-gold hover:bg-golddark text-graphite font-display font-semibold text-sm px-4 py-2 rounded-md transition-colors">
+      <span class="live-dot w-2 h-2 rounded-full bg-graphite"></span>
+      24H ATIVO, CHAMAR
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="grain relative pt-28 pb-16 px-5 overflow-hidden">
+  <div class="absolute -top-20 right-[-10%] w-72 h-72 bg-gold/10 rounded-full blur-3xl"></div>
+  <div class="max-w-2xl mx-auto relative">
+    <div class="flex items-center gap-2 text-xs font-mono text-muted mb-5">
+      <span class="live-dot w-1.5 h-1.5 rounded-full bg-gold"></span>
+      ATENDIMENTO ATIVO EM CURITIBA · 24H
+    </div>
+
+    <h1 class="font-display font-bold text-4xl leading-[1.08] tracking-tight text-white">
+      Chaveiro 24h em Curitiba,<br>
+      <span class="text-gold">rápido, seguro</span><br>
+      e perto de você.
+    </h1>
+
+    <p class="mt-5 text-muted text-base leading-relaxed">
+      Portas residenciais trancadas, chaves codificadas de veículos e instalação de fechaduras eletrônicas. O Chaveiro Ribeiro chega até você com equipamento profissional e preço justo, a qualquer hora, em qualquer bairro de Curitiba e Região Metropolitana.
+    </p>
+
+    <div class="mt-6 flex items-center gap-4 text-sm">
+      <div class="flex items-center gap-1.5">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.27 5.8 21 7 14l-5-4.73 7.1-1.01z"/></svg>
+        <span class="font-semibold">4,9</span>
+        <span class="text-muted">(135 avaliações)</span>
+      </div>
+      <div class="w-px h-4 bg-white/10"></div>
+      <span class="text-muted">Curitiba e Região Metropolitana</span>
+    </div>
+
+    <a id="chamar" href="https://wa.me/5541995812617?text=Ol%C3%A1%2C%20preciso%20de%20um%20chaveiro%20urgente!"
+       target="_blank" rel="noopener"
+       class="cta-pulse mt-8 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-lg py-4 rounded-xl transition-colors">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.18l-.31-.18-3.05.8.82-2.98-.2-.31A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/><path d="M16.6 13.9c-.25-.13-1.47-.72-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.65.81-.8.97-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.42-.14 0-.31-.02-.48-.02-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.3z"/></svg>
+      Chamar Chaveiro Agora
+    </a>
+    <p class="mt-3 text-center text-xs text-muted font-mono">Resposta média em poucos minutos, 24 horas por dia</p>
+  </div>
+</section>
+
+<!-- SIMULADOR -->
+<section id="simulador" class="px-5 py-14 bg-panel border-y border-white/5">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-xs font-mono text-gold tracking-widest mb-2">DIAGNÓSTICO RÁPIDO</p>
+    <h2 class="font-display font-bold text-2xl text-white mb-2">Qual é o seu problema agora?</h2>
+    <p class="text-muted text-sm mb-7">Toque na sua situação, veja como funciona o atendimento e já solicite o orçamento pelo WhatsApp.</p>
+
+    <div id="diag-list" class="border border-white/10 rounded-2xl overflow-hidden divide-y divide-white/10 bg-graphite/40">
+
+      <div class="diag-item" data-title="Perdi a Chave / Trancado(a) para fora">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Perdi a Chave / Trancado(a) para fora</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Chegamos e destravamos sua porta sem furar ou quebrar a fechadura, sempre que possível. Se precisar de chave nova na hora, já levamos o material.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Chave Automotiva / Ignição">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Chave Automotiva / Ignição</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Fazemos chave codificada na hora ou reparo de ignição, conforme o modelo do veículo. Se a chave estiver quebrada, avaliamos se dá pra copiar ou se precisa de uma nova pela ignição.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Chave de Moto">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M5.5 17.5L9 10h4l2 3.5h4"/><path d="M9 10l-1.5-3H5"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Chave de Moto</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Fazemos todos os tipos de chave de moto, codificada ou não, consertamos ignição e fazemos chave quebrada dependendo do estado em que ela ficou.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Abertura de Cofres">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 9.5V12l1.6 1"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Abertura de Cofres</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Avaliamos a marca e o modelo do cofre pelo telefone ou WhatsApp e já chegamos com o orçamento fechado, sem compromisso.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Instalação de Fechadura Eletrônica">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="10" height="16" rx="2"/><circle cx="10" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M17 9c1.5.5 2.5 1.7 2.5 3s-1 2.5-2.5 3"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Fechadura Eletrônica</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Levamos opções de fechaduras eletrônicas para você escolher e instalamos no mesmo atendimento, com orçamento sem custo antes de começar.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Troca de Fechadura de Segurança">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Troca de Fechadura de Segurança</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Instalamos e trocamos fechaduras normais, tetra, travas e eletrônicas. A mão de obra não tem cobrança de orçamento, só o preço da peça se for fornecida por nós.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Cópia de Chaves (simples, tetra, multiponto, pantográfica ou tambor)">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4z"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Cópia de Chaves</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Fazemos cópia de chave simples, tetra, multiponto, pantográfica e para fechadura de tambor, mantendo o segredo atual ou trocando, como preferir. Chave tubular não tem como copiar.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Travas de Janela e Linguetas de Porta">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16"/><circle cx="9" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Travas de Janela e Linguetas</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Instalamos e reparamos travas de janela e linguetas de porta, com orçamento avaliado no local antes de qualquer serviço.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="diag-item" data-title="Outro Problema Residencial ou Comercial">
+        <button class="diag-trigger w-full flex items-center gap-3 p-4 text-left transition-colors" aria-expanded="false">
+          <svg class="diag-icon w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span class="flex-1 font-display font-semibold text-sm">Outro Problema Residencial ou Comercial</span>
+          <svg class="diag-chevron w-4 h-4 text-muted shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="diag-panel">
+          <div class="px-4 pb-5 pt-0 pl-12">
+            <p class="text-sm text-muted leading-relaxed">Fazemos manutenções gerais em residências e comércios e sempre damos o orçamento sem custo antes de iniciar qualquer serviço.</p>
+            <a class="diag-cta mt-4 flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-sm py-3 rounded-lg transition-colors" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS COMPLETOS -->
+<section id="servicos" class="px-5 py-16">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-xs font-mono text-gold tracking-widest mb-2">O QUE FAZEMOS</p>
+    <h2 class="font-display font-bold text-2xl text-white mb-8">Cobertura completa em chaves e fechaduras</h2>
+
+    <div class="grid grid-cols-1 gap-3">
+
+      <div class="flex gap-4 border border-white/10 rounded-xl p-4">
+        <svg class="w-6 h-6 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9V6a5 5 0 0 1 10 0v3"/></svg>
+        <div>
+          <h3 class="font-display font-semibold text-sm">Abertura residencial e comercial</h3>
+          <p class="text-muted text-xs mt-1">Portas trancadas, chaves quebradas na fechadura e emergências no seu imóvel, com atendimento imediato.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 border border-white/10 rounded-xl p-4">
+        <svg class="w-6 h-6 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="10" height="16" rx="2"/><circle cx="10" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M17 9c1.5.5 2.5 1.7 2.5 3s-1 2.5-2.5 3"/></svg>
+        <div>
+          <h3 class="font-display font-semibold text-sm">Fechaduras eletrônicas e digitais</h3>
+          <p class="text-muted text-xs mt-1">Instalação de fechaduras eletrônicas, tetra, olho mágico e travas de segurança com garantia de serviço.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 border border-white/10 rounded-xl p-4">
+        <svg class="w-6 h-6 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7.5" cy="15" r="1"/><circle cx="16.5" cy="15" r="1"/></svg>
+        <div>
+          <h3 class="font-display font-semibold text-sm">Chaves automotivas codificadas</h3>
+          <p class="text-muted text-xs mt-1">Cópia e codificação de chaves de carro e moto, reparo de ignição e chaves quebradas, conforme o estado da chave.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 border border-white/10 rounded-xl p-4">
+        <svg class="w-6 h-6 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 9.5V12l1.6 1"/></svg>
+        <div>
+          <h3 class="font-display font-semibold text-sm">Cofres</h3>
+          <p class="text-muted text-xs mt-1">Instalação, abertura e reparo de cofres, com orçamento avaliado na hora.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 border border-white/10 rounded-xl p-4">
+        <svg class="w-6 h-6 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4z"/></svg>
+        <div>
+          <h3 class="font-display font-semibold text-sm">Cópia de chaves</h3>
+          <p class="text-muted text-xs mt-1">Chaves simples, tetra, multiponto, pantográficas e para fechadura de tambor, com segredo mantido ou trocado, como preferir.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 border border-white/10 rounded-xl p-4">
+        <svg class="w-6 h-6 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path d="M12 15v2"/></svg>
+        <div>
+          <h3 class="font-display font-semibold text-sm">Troca e instalação de fechaduras</h3>
+          <p class="text-muted text-xs mt-1">Fechaduras de segurança, travas de janela e linguetas de porta, com mão de obra sem cobrança de orçamento.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="px-5 py-16 bg-panel border-y border-white/5">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-xs font-mono text-gold tracking-widest mb-2">GALERIA PREMIUM</p>
+    <h2 class="font-display font-bold text-2xl text-white mb-8">Serviços entregues em Curitiba</h2>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="aspect-square rounded-xl bg-gradient-to-br from-[#232320] to-[#141414] border border-white/10 flex flex-col items-center justify-center gap-2 p-3">
+        <svg class="w-10 h-10 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="4" width="10" height="16" rx="2"/><circle cx="10" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        <span class="text-[11px] font-mono text-muted text-center leading-tight">Fechadura digital<br>instalada</span>
+      </div>
+      <div class="aspect-square rounded-xl bg-gradient-to-br from-[#232320] to-[#141414] border border-white/10 flex flex-col items-center justify-center gap-2 p-3">
+        <svg class="w-10 h-10 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+        <span class="text-[11px] font-mono text-muted text-center leading-tight">Codificação<br>automotiva</span>
+      </div>
+      <div class="aspect-square rounded-xl bg-gradient-to-br from-[#232320] to-[#141414] border border-white/10 flex flex-col items-center justify-center gap-2 p-3">
+        <svg class="w-10 h-10 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9V6a5 5 0 0 1 10 0v3"/></svg>
+        <span class="text-[11px] font-mono text-muted text-center leading-tight">Fechadura multiponto<br>reforçada</span>
+      </div>
+      <div class="aspect-square rounded-xl bg-gradient-to-br from-[#232320] to-[#141414] border border-white/10 flex flex-col items-center justify-center gap-2 p-3">
+        <svg class="w-10 h-10 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span class="text-[11px] font-mono text-muted text-center leading-tight">Abertura de<br>cofre</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL -->
+<section id="depoimentos" class="px-5 py-16">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-xs font-mono text-gold tracking-widest mb-2">QUEM JÁ CHAMOU</p>
+    <h2 class="font-display font-bold text-2xl text-white mb-1">Curitiba confia no Ribeiro</h2>
+    <div class="flex items-center gap-1.5 mb-8">
+      <div class="flex gap-0.5">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.27 5.8 21 7 14l-5-4.73 7.1-1.01z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.27 5.8 21 7 14l-5-4.73 7.1-1.01z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.27 5.8 21 7 14l-5-4.73 7.1-1.01z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.27 5.8 21 7 14l-5-4.73 7.1-1.01z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.27 5.8 21 7 14l-5-4.73 7.1-1.01z"/></svg>
+      </div>
+      <span class="text-muted text-xs font-mono">4,9 · 135 avaliações no Google</span>
+    </div>
+
+    <div class="space-y-4">
+      <div class="border border-white/10 rounded-xl p-5 bg-panel">
+        <div class="flex text-gold mb-3">★★★★★</div>
+        <p class="text-sm text-white/90 leading-relaxed">Fiquei sem poder entrar em casa depois de um problema na fechadura eletrônica. O Luciano chegou rápido e resolveu tudo com muita atenção.</p>
+        <p class="mt-3 text-xs font-mono text-muted">Joquebede R., Curitiba</p>
+      </div>
+      <div class="border border-white/10 rounded-xl p-5 bg-panel">
+        <div class="flex text-gold mb-3">★★★★★</div>
+        <p class="text-sm text-white/90 leading-relaxed">Atendimento excelente e serviço rápido. É a segunda vez que preciso e as duas vezes fui bem atendida.</p>
+        <p class="mt-3 text-xs font-mono text-muted">Brenda A., Curitiba</p>
+      </div>
+      <div class="border border-white/10 rounded-xl p-5 bg-panel">
+        <div class="flex text-gold mb-3">★★★★★</div>
+        <p class="text-sm text-white/90 leading-relaxed">Respondeu na hora, foi prestativo do início ao fim e o preço cobrado foi justo pela qualidade do serviço.</p>
+        <p class="mt-3 text-xs font-mono text-muted">Felipe G., Curitiba</p>
+      </div>
+      <div class="border border-white/10 rounded-xl p-5 bg-panel">
+        <div class="flex text-gold mb-3">★★★★★</div>
+        <p class="text-sm text-white/90 leading-relaxed">Instalou minha fechadura eletrônica com serviço impecável. Já fiz cópias de chave também e todas deram certo.</p>
+        <p class="mt-3 text-xs font-mono text-muted">Amanda G., Curitiba</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="px-5 py-16 bg-graphite">
+  <div class="max-w-2xl mx-auto">
+    <div class="rounded-2xl border border-gold/20 bg-gradient-to-b from-panel2 to-panel p-8 text-center">
+      <h2 class="font-display font-bold text-2xl text-white mb-2">Precisa de chaveiro agora?</h2>
+      <p class="text-muted text-sm mb-7">Estamos de plantão 24 horas, todos os dias, em toda Curitiba e Região Metropolitana.</p>
+      <a href="https://wa.me/5541995812617?text=Ol%C3%A1%2C%20preciso%20de%20um%20chaveiro%20urgente!"
+         target="_blank" rel="noopener"
+         class="cta-pulse inline-flex items-center justify-center gap-2 w-full bg-gold hover:bg-golddark text-graphite font-display font-bold text-lg py-4 rounded-xl transition-colors">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        Chamar Chaveiro Agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="px-5 pt-10 pb-24 border-t border-white/5">
+  <div class="max-w-2xl mx-auto">
+    <div class="flex items-center gap-2 mb-3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-gold shrink-0">
+        <path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="font-display font-semibold tracking-wide">CHAVEIRO RIBEIRO</span>
+    </div>
+    <p class="text-muted text-sm mb-5">Atendimento 24 horas em Curitiba e Região Metropolitana.</p>
+
+    <div class="flex gap-3 mb-6">
+      <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-muted hover:text-gold hover:border-gold/50 transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://wa.me/5541995812617" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-muted hover:text-gold hover:border-gold/50 transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+      </a>
+      <a href="#" aria-label="Google" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-muted hover:text-gold hover:border-gold/50 transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+      </a>
+    </div>
+
+    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted font-mono border-t border-white/5 pt-5">
+      <span>© Chaveiro Ribeiro</span>
+      <span>Curitiba, PR</span>
+      <span>CNPJ mediante solicitação</span>
+    </div>
+  </div>
+</footer>
+
+<a id="wa-fab" href="https://wa.me/5541995812617" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"
+   class="cta-pulse sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-gold text-graphite flex items-center justify-center shadow-lg">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.53 1.36 5L2 22l5.14-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+</a>
+
+<script>
+  (function() {
+    var whatsappNumber = '5541995812617';
+    var items = document.querySelectorAll('.diag-item');
+
+    items.forEach(function(item) {
+      var trigger = item.querySelector('.diag-trigger');
+      var ctaLink = item.querySelector('.diag-cta');
+      var title = item.getAttribute('data-title');
+
+      var msg = 'Diagnóstico Rápido: ' + title + '\n\nOlá Chaveiro Ribeiro, pode me ajudar com esse problema?';
+      ctaLink.setAttribute('href', 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(msg));
+
+      trigger.addEventListener('click', function() {
+        var isOpen = item.classList.contains('open');
+
+        items.forEach(function(other) {
+          other.classList.remove('open');
+          other.querySelector('.diag-trigger').setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          setTimeout(function() {
+            item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 120);
+        }
+      });
+    });
+  })();
+
+  (function() {
+    var fab = document.getElementById('wa-fab');
+    var footer = document.querySelector('footer');
+    if (!fab || !footer || !('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        fab.classList.toggle('fab-hidden', entry.isIntersecting);
+      });
+    }, { threshold: 0.05 });
+
+    observer.observe(footer);
+  })();
+</script>
+
+</body>
+</html>
